@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>У Светланы — кафе, банкеты, сауна и чан в Новой Малыкле</title>
+  <meta name="description" content="Кафе и банкетный зал «У Светланы» в селе Новая Малыкла, улица Труда, 53Г. Сауна и чан на базе кафе. Заявку можно отправить в Макс на номер кафе.">
+  <meta name="theme-color" content="#0e5c56">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#zayavka">К заявке</a>
+  <header class="top">
+    <a class="brand" href="#top">У Светланы</a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#kafe">Кафе</a>
+      <a href="#banket">Банкет</a>
+      <a href="#sauna">Сауна и чан</a>
+      <a href="#zayavka">Заявка</a>
+    </nav>
+    <a class="phone" data-tel="text" href="tel:+79278270250">+7 (927) 827-02-50</a>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="intro">
+        <p class="place">село Новая Малыкла · улица Труда, 53Г</p>
+        <h1>У&nbsp;Светланы</h1>
+        <p class="lead">Кафе и банкетный зал в Новой Малыкле. На этой же базе сауна и чан: можно посидеть за столом, собрать гостей на праздник и после застолья погреться.</p>
+        <ul class="facts">
+          <li>
+            <span>Кафе</span>
+            Обед и ужин в зале, караоке, заказ с собой и доставка по селу. Средний чек от 100 до 600 ₽.
+          </li>
+          <li>
+            <span>Банкет</span>
+            Дни рождения, юбилеи, свадьбы и поминки. Стол накроем под повод и число гостей.
+          </li>
+          <li>
+            <span>Сауна и чан</span>
+            Погреться своей компанией: отдельно или в тот же день, что и застолье.
+          </li>
+        </ul>
+      </div>
+
+      <form class="card" id="zayavka" novalidate>
+        <h2>Оставить заявку</h2>
+        <p class="card-note">Заявка уходит на номер кафе +7&nbsp;927&nbsp;827-02-50: SMS со списком заказа или сообщение в Макс. Мы перезвоним и подтвердим время.</p>
+
+        <div class="grid-2">
+          <label class="field">
+            <span>Имя</span>
+            <input name="name" autocomplete="name" placeholder="Как к вам обращаться">
+          </label>
+          <label class="field">
+            <span>Телефон</span>
+            <input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 900 000-00-00">
+          </label>
+        </div>
+
+        <fieldset class="field">
+          <legend>Что нужно</legend>
+          <div class="choices">
+            <label class="choice"><input type="checkbox" name="service" value="Стол в кафе"><span>Стол в кафе</span></label>
+            <label class="choice"><input type="checkbox" name="service" value="Банкет"><span>Банкет</span></label>
+            <label class="choice"><input type="checkbox" name="service" value="Сауна"><span>Сауна</span></label>
+            <label class="choice"><input type="checkbox" name="service" value="Чан"><span>Чан</span></label>
+            <label class="choice"><input type="checkbox" name="service" value="Доставка"><span>Доставка</span></label>
+            <label class="choice"><input type="checkbox" name="service" value="С собой"><span>С собой</span></label>
+          </div>
+        </fieldset>
+
+        <label class="field" id="address-field" hidden>
+          <span>Куда привезти</span>
+          <input name="deliveryAddress" autocomplete="street-address" placeholder="Улица и дом">
+        </label>
+
+        <div class="grid-3">
+          <label class="field">
+            <span>Дата</span>
+            <input name="date" type="date">
+          </label>
+          <label class="field">
+            <span>Время</span>
+            <input name="time" type="time">
+          </label>
+          <label class="field">
+            <span>Гостей</span>
+            <input name="guests" type="number" min="1" max="500" inputmode="numeric" placeholder="12">
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Повод</span>
+          <input name="occasion" placeholder="Юбилей, свадьба, поминки — если есть">
+        </label>
+
+        <label class="field">
+          <span>Комментарий</span>
+          <textarea name="comment" rows="3" placeholder="Меню, часы в сауне, детский стол"></textarea>
+        </label>
+
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+
+        <button class="submit" type="submit">Собрать заявку</button>
+
+        <div class="result" id="result" hidden>
+          <p class="result-title">Заявка собрана</p>
+          <p>SMS откроется на номер <strong>+7&nbsp;927&nbsp;827-02-50</strong> со списком заказа. Нажмите «Отправить» в сообщениях. В Максе тот же номер ищется через «Найти по номеру».</p>
+          <p class="result-actions">
+            <a class="submit linkish" id="sms-link" href="sms:+79278270250">Отправить SMS</a>
+            <a class="ghost" id="max-link" href="https://web.max.ru/" target="_blank" rel="noopener">Открыть Макс</a>
+            <button class="ghost" id="copy-order" type="button">Скопировать текст</button>
+          </p>
+          <pre id="order-text"></pre>
+        </div>
+      </form>
+
+    <section class="services" aria-labelledby="services-title">
+      <div class="services-head">
+        <h2 id="services-title">Что здесь заказывают</h2>
+        <p>Зал, кухня, сауна и чан на одной базе. В одной заявке можно отметить сразу несколько пунктов.</p>
+      </div>
+      <ol class="service-list">
+        <li id="kafe">
+          <span class="num">01</span>
+          <div>
+            <h3>Кафе</h3>
+            <p>Свой зал для обеда и ужина и караоке, если хочется задержаться. Некогда заходить — соберём с собой или привезём по селу. Средний чек от 100 до 600 ₽. Что сегодня на плите, напишите в заявке: кухня готовит под день.</p>
+          </div>
+        </li>
+        <li id="banket">
+          <span class="num">02</span>
+          <div>
+            <h3>Банкетный зал</h3>
+            <p>Дни рождения, юбилеи, свадьбы, поминки и просто большой стол. Напишите дату, сколько гостей и повод — перезвоним и соберём меню так, чтобы всем хватило.</p>
+          </div>
+        </li>
+        <li id="sauna">
+          <span class="num">03</span>
+          <div>
+            <h3>Сауна</h3>
+            <p>Сауна стоит рядом с залом. Напишите день, удобное время и сколько человек будет париться — подтвердим свободный час и оставим его за вами.</p>
+          </div>
+        </li>
+        <li id="chan">
+          <span class="num">04</span>
+          <div>
+            <h3>Чан</h3>
+            <p>Чан прогревают для своей компании. Его берут отдельно или вместе с сауной и столом: сначала поесть, потом погреться.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+    </section>
+
+    <section class="visit" aria-labelledby="visit-title">
+      <div class="visit-copy">
+        <h2 id="visit-title">Как добраться</h2>
+        <p class="address">село Новая Малыкла<br>улица Труда, 53Г<br>Новомалыклинский район, Ульяновская область</p>
+        <p>Часы работы в праздники и под банкет отличаются от обычного дня. Перед выездом лучше позвонить.</p>
+        <p class="visit-actions">
+          <a class="submit linkish" data-tel href="tel:+79278270250">Позвонить</a>
+          <a class="ghost" id="route-link" href="https://yandex.ru/maps/?rtext=~54.208144,49.917018&rtt=auto" target="_blank" rel="noopener">Маршрут</a>
+          <a class="text-link" id="org-link" href="https://yandex.ru/maps/org/u_svetlany/223161667247/" target="_blank" rel="noopener">Карточка на Яндекс Картах</a>
+        </p>
+      </div>
+      <iframe class="map" id="map" title="Кафе «У Светланы» на карте" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://yandex.ru/map-widget/v1/?ll=49.917018%2C54.208144&z=16&ol=biz&oid=223161667247"></iframe>
+    </section>
+
+    <section class="gallery" id="gallery" hidden aria-label="Фотографии">
+      <div class="gallery-grid"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>У Светланы · кафе и банкетный зал</p>
+    <a data-tel="text" href="tel:+79278270250">+7 (927) 827-02-50</a>
+  </footer>
+
+  <div class="dock">
+    <a data-tel href="tel:+79278270250">Позвонить</a>
+    <a href="#zayavka">Заявка</a>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
