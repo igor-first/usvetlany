@@ -35,7 +35,6 @@
   var errorBox = document.getElementById("form-error");
   var result = document.getElementById("result");
   var orderText = document.getElementById("order-text");
-  var maxLink = document.getElementById("max-link");
   var smsLink = document.getElementById("sms-link");
   var copyBtn = document.getElementById("copy-order");
   var dateInput = form.querySelector('[name="date"]');
@@ -148,21 +147,17 @@
     if (comment) lines.push("Комментарий: " + comment);
 
     var text = lines.join("\n");
-    var profile = (site.maxProfile || "").trim();
     var smsTo = site.smsTo || site.phoneTel || "+79278270250";
     var ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
     var smsHref = "sms:" + smsTo + (ios ? "&" : "?") + "body=" + encodeURIComponent(text);
     orderText.textContent = text;
     if (smsLink) smsLink.href = smsHref;
-    if (maxLink) {
-      maxLink.href = profile || "https://web.max.ru/";
-      maxLink.textContent = profile ? "Открыть чат в Максе" : "Открыть Макс";
-    }
     result.hidden = false;
     result.scrollIntoView({ block: "nearest" });
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text);
     }
+    window.location.href = smsHref;
   });
 
   if (copyBtn) {

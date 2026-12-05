@@ -27,12 +27,12 @@ body {
   line-height: 1.5;
   background-color: var(--paper);
   background-image:
-    linear-gradient(180deg, rgba(255, 246, 236, 0.42) 0, rgba(255, 246, 236, 0.28) 360px, rgba(243, 238, 230, 0.78) 760px, var(--paper) 1040px),
-    linear-gradient(90deg, rgba(255, 246, 236, 0.38) 0, rgba(255, 246, 236, 0.08) 58%, rgba(40, 22, 14, 0) 100%),
+    linear-gradient(180deg, rgba(255, 246, 236, 0.5) 0, rgba(255, 246, 236, 0.34) 420px, rgba(243, 238, 230, 0.82) 820px, var(--paper) 1080px),
+    linear-gradient(90deg, rgba(255, 246, 236, 0.55) 0, rgba(255, 246, 236, 0.18) 52%, rgba(255, 246, 236, 0.08) 100%),
     url("../images/bg.jpg");
   background-repeat: no-repeat;
-  background-size: auto, auto, auto 980px;
-  background-position: center top, center top, center 46%;
+  background-size: auto, auto, cover;
+  background-position: center top, center top, center 40%;
 }
 
 body::before {

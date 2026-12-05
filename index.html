@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>У Светланы — кафе, банкеты, сауна и чан в Новой Малыкле</title>
-  <meta name="description" content="Кафе и банкетный зал «У Светланы» в селе Новая Малыкла, улица Труда, 53Г. Сауна и чан на базе кафе. Заявку можно отправить в Макс на номер кафе.">
+  <meta name="description" content="Кафе и банкетный зал «У Светланы» в селе Новая Малыкла, улица Труда, 53Г. Сауна и чан на базе кафе. Заявку можно отправить SMS на номер кафе.">
   <meta name="theme-color" content="#0e5c56">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -49,7 +49,7 @@
 
       <form class="card" id="zayavka" novalidate>
         <h2>Оставить заявку</h2>
-        <p class="card-note">Заявка уходит на номер кафе +7&nbsp;927&nbsp;827-02-50: SMS со списком заказа или сообщение в Макс. Мы перезвоним и подтвердим время.</p>
+        <p class="card-note">Заявка уйдёт SMS на номер кафе <strong>+7&nbsp;927&nbsp;827-02-50</strong> — со всем списком заказа. На телефоне останется нажать «Отправить». Мы перезвоним и подтвердим время.</p>
 
         <div class="grid-2">
           <label class="field">
@@ -106,14 +106,13 @@
 
         <p class="form-error" id="form-error" role="alert" hidden></p>
 
-        <button class="submit" type="submit">Собрать заявку</button>
+        <button class="submit" type="submit">Отправить заявку по SMS</button>
 
         <div class="result" id="result" hidden>
-          <p class="result-title">Заявка собрана</p>
-          <p>SMS откроется на номер <strong>+7&nbsp;927&nbsp;827-02-50</strong> со списком заказа. Нажмите «Отправить» в сообщениях. В Максе тот же номер ищется через «Найти по номеру».</p>
+          <p class="result-title">Заявка готова</p>
+          <p>Откроются сообщения на номер <strong>+7&nbsp;927&nbsp;827-02-50</strong>. Текст заказа уже внутри — нажмите «Отправить». Если SMS не открылись, нажмите кнопку ниже.</p>
           <p class="result-actions">
-            <a class="submit linkish" id="sms-link" href="sms:+79278270250">Отправить SMS</a>
-            <a class="ghost" id="max-link" href="https://web.max.ru/" target="_blank" rel="noopener">Открыть Макс</a>
+            <a class="submit linkish" id="sms-link" href="sms:+79278270250">Открыть SMS ещё раз</a>
             <button class="ghost" id="copy-order" type="button">Скопировать текст</button>
           </p>
           <pre id="order-text"></pre>
