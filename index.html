@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>У Светланы — кафе, банкеты, сауна и чан в Новой Малыкле</title>
-  <meta name="description" content="Кафе и банкетный зал «У Светланы» в селе Новая Малыкла, улица Труда, 53Г. Сауна и чан на базе кафе. Заявку можно отправить SMS на номер кафе.">
+  <meta name="description" content="Кафе и банкетный зал «У Светланы» в селе Новая Малыкла, улица Труда, 53Г. Сауна и чан на базе кафе. Оставьте заявку на сайте — мы зафиксируем заказ и перезвоним.">
   <meta name="theme-color" content="#0e5c56">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,7 +22,10 @@
       <a href="#sauna">Сауна и чан</a>
       <a href="#zayavka">Заявка</a>
     </nav>
-    <a class="phone" data-tel="text" href="tel:+79278270250">+7 (927) 827-02-50</a>
+    <a class="phone" data-tel href="tel:+79278270250">
+      <span class="phone-label">Телефон</span>
+      <span data-tel="text">+7 (927) 827-02-50</span>
+    </a>
   </header>
 
   <main id="top">
@@ -49,7 +52,7 @@
 
       <form class="card" id="zayavka" novalidate>
         <h2>Оставить заявку</h2>
-        <p class="card-note">Заявка уйдёт SMS на номер кафе <strong>+7&nbsp;927&nbsp;827-02-50</strong> — со всем списком заказа. На телефоне останется нажать «Отправить». Мы перезвоним и подтвердим время.</p>
+        <p class="card-note">Заявка сохранится у нас и придёт владельцу уведомлением. Мы перезвоним и подтвердим время.</p>
 
         <div class="grid-2">
           <label class="field">
@@ -106,13 +109,13 @@
 
         <p class="form-error" id="form-error" role="alert" hidden></p>
 
-        <button class="submit" type="submit">Отправить заявку по SMS</button>
+        <button class="submit" type="submit">Отправить заявку</button>
 
         <div class="result" id="result" hidden>
-          <p class="result-title">Заявка готова</p>
-          <p>Откроются сообщения на номер <strong>+7&nbsp;927&nbsp;827-02-50</strong>. Текст заказа уже внутри — нажмите «Отправить». Если SMS не открылись, нажмите кнопку ниже.</p>
+          <p class="result-title" id="result-title">Заявка принята</p>
+          <p id="result-body">Мы зафиксировали заказ и отправили уведомление владельцу. Перезвоним, чтобы подтвердить время.</p>
           <p class="result-actions">
-            <a class="submit linkish" id="sms-link" href="sms:+79278270250">Открыть SMS ещё раз</a>
+            <a class="ghost linkish" id="sms-link" href="sms:+79278270250">Запасной вариант: SMS</a>
             <button class="ghost" id="copy-order" type="button">Скопировать текст</button>
           </p>
           <pre id="order-text"></pre>
@@ -157,13 +160,26 @@
     </section>
     </section>
 
+    <section class="place-shot" aria-labelledby="place-shot-title">
+      <figure>
+        <img src="images/facade-night.jpg" alt="Фасад кафе «У Светланы» вечером: зелёное здание, вывеска и огни в окнах" width="1200" height="1600" loading="lazy" decoding="async">
+        <figcaption id="place-shot-title">
+          Кафе на улице Труда, 53Г
+          <span>Новая Малыкла · узнаёте по зелёному фасаду и вывеске «У Светланы»</span>
+        </figcaption>
+      </figure>
+    </section>
+
     <section class="visit" aria-labelledby="visit-title">
       <div class="visit-copy">
         <h2 id="visit-title">Как добраться</h2>
         <p class="address">село Новая Малыкла<br>улица Труда, 53Г<br>Новомалыклинский район, Ульяновская область</p>
-        <p>Часы работы в праздники и под банкет отличаются от обычного дня. Перед выездом лучше позвонить.</p>
+        <p class="contact-phone">
+          <span class="contact-phone-label">Телефон · заказ и бронь</span>
+          <a class="contact-phone-num" data-tel="text" href="tel:+79278270250">+7 (927) 827-02-50</a>
+          <span class="contact-phone-hint">Часы в праздники и под банкет лучше уточнить по звонку</span>
+        </p>
         <p class="visit-actions">
-          <a class="submit linkish" data-tel href="tel:+79278270250">Позвонить</a>
           <a class="ghost" id="route-link" href="https://yandex.ru/maps/?rtext=~54.208144,49.917018&rtt=auto" target="_blank" rel="noopener">Маршрут</a>
           <a class="text-link" id="org-link" href="https://yandex.ru/maps/org/u_svetlany/223161667247/" target="_blank" rel="noopener">Карточка на Яндекс Картах</a>
         </p>
@@ -178,7 +194,10 @@
 
   <footer class="foot">
     <p>У Светланы · кафе и банкетный зал</p>
-    <a data-tel="text" href="tel:+79278270250">+7 (927) 827-02-50</a>
+    <a class="foot-phone" data-tel href="tel:+79278270250">
+      <span class="foot-phone-label">Телефон</span>
+      <span data-tel="text">+7 (927) 827-02-50</span>
+    </a>
   </footer>
 
   <div class="dock">
