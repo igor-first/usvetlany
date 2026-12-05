@@ -427,45 +427,46 @@ a:focus-visible {
 .service-list p { margin: 0; color: var(--muted); }
 
 .place-shot {
-  margin: 28px 0 0;
-  padding: 0;
-  position: relative;
+  margin: 40px 0 0;
+  padding: 28px 0 24px;
+  background: #071816;
 }
 
 .place-shot figure {
-  margin: 0;
-  position: relative;
+  margin: 0 auto;
+  max-width: 720px;
+  padding: 0 16px;
+  display: grid;
+  gap: 14px;
 }
 
 .place-shot img {
   width: 100%;
-  height: clamp(280px, 44vw, 520px);
-  object-fit: cover;
-  object-position: center 58%;
+  height: auto;
+  max-height: min(85vh, 920px);
+  object-fit: contain;
+  object-position: center top;
+  background: #071816;
 }
 
 .place-shot figcaption {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: 48px 28px 22px;
-  background: linear-gradient(180deg, transparent, rgba(11, 63, 59, 0.72));
+  padding: 0 4px;
   color: #f6f3ee;
   font-family: var(--serif);
-  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  font-size: clamp(1.25rem, 2.2vw, 1.7rem);
   font-weight: 500;
   letter-spacing: -0.02em;
-  line-height: 1.2;
+  line-height: 1.25;
+  text-align: center;
 }
 
 .place-shot figcaption span {
   display: block;
-  margin-top: 4px;
+  margin-top: 6px;
   font-family: var(--sans);
   font-size: 0.92rem;
   font-weight: 600;
-  opacity: 0.88;
+  color: rgba(246, 243, 238, 0.78);
 }
 
 .visit {
@@ -609,8 +610,17 @@ a:focus-visible {
     padding-right: 16px;
   }
 
-  .place-shot figcaption {
-    padding: 40px 16px 18px;
+  .place-shot {
+    padding: 20px 0 18px;
+  }
+
+  .place-shot figure {
+    max-width: none;
+    padding: 0 12px;
+  }
+
+  .place-shot img {
+    max-height: min(78vh, 820px);
   }
 
   .intro { order: 1; }
