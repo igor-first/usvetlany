@@ -5,7 +5,11 @@
  * Свойства скрипта (шестерёнка → Свойства скрипта):
  *   SMSRU_API_ID  — api_id из sms.ru → Настройки → API
  *   SMSRU_TO      — номер Дениса, цифры: 79278270250
- *   SMSRU_FROM    — необязательно, согласованное имя отправителя
+ *   SMSRU_FROM    — НЕ задавать по умолчанию (letter-sender).
+ *                   Имя-отправитель для MegaFon платное (связь с оператором).
+ *                   Без SMSRU_FROM sms.ru шлёт с системного/числового отправителя.
+ *                   Если всё равно ошибка 204 — в кабинете sms.ru сменить
+ *                   отправителя по умолчанию с буквенного имени на системный.
  *
  * Деплой: Deploy → New deployment → Type: Web app
  *   Execute as: Me
@@ -116,7 +120,8 @@ function notifySms_(text) {
   var props = PropertiesService.getScriptProperties();
   var apiId = props.getProperty("SMSRU_API_ID");
   var to = (props.getProperty("SMSRU_TO") || "79278270250").replace(/\D/g, "");
-  var from = props.getProperty("SMSRU_FROM");
+  // Letter-sender только если явно задан непустой SMSRU_FROM (не рекомендуем для MegaFon).
+  var from = String(props.getProperty("SMSRU_FROM") || "").trim();
   if (!apiId) {
     throw new Error("Не задан SMSRU_API_ID в свойствах скрипта");
   }

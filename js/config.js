@@ -15,7 +15,10 @@
  * 3. В Apps Script: шестерёнка → Свойства скрипта →
  *    SMSRU_API_ID = … (api_id)
  *    SMSRU_TO = 79278270250  (телефон Дениса)
- *    SMSRU_FROM = … (необязательно, если есть имя отправителя)
+ *    SMSRU_FROM — НЕ задавать (letter-sender; для MegaFon нужна платная
+ *    связь с оператором). Без FROM — системный/числовой отправитель.
+ *    Если SMS ошибка 204 — в sms.ru сменить отправителя по умолчанию
+ *    с буквенного имени на системный.
  * 4. Deploy → New deployment → Web app → Execute as: Me,
  *    Who has access: Anyone → Deploy → скопировать URL.
  * 5. Вставить URL ниже в formEndpoint и задеплоить сайт на GitHub Pages.
