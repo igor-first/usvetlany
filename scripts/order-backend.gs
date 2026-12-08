@@ -3,13 +3,9 @@
  *
  * Куда вставить: Google Таблица → Расширения → Apps Script → этот файл.
  * Свойства скрипта (шестерёнка → Свойства скрипта):
- *   SMSRU_API_ID  — api_id из sms.ru → Настройки → API
- *   SMSRU_TO      — номер Дениса, цифры: 79278270250
- *   SMSRU_FROM    — НЕ задавать по умолчанию (letter-sender).
- *                   Имя-отправитель для MegaFon платное (связь с оператором).
- *                   Без SMSRU_FROM sms.ru шлёт с системного/числового отправителя.
- *                   Если всё равно ошибка 204 — в кабинете sms.ru сменить
- *                   отправителя по умолчанию с буквенного имени на системный.
+ *   NOTIFY_EMAIL  — куда слать письмо о заявке (пока Игорь; позже — Денис).
+ *                   Если не задано — Session.getActiveUser().getEmail()
+ *                   (аккаунт, от которого выполняется веб-приложение).
  *
  * Деплой: Deploy → New deployment → Type: Web app
  *   Execute as: Me
@@ -46,15 +42,19 @@ function doPost(e) {
     var data = JSON.parse(raw);
     ensureHeader_();
     appendOrder_(data);
-    var smsOk = true;
-    var smsError = "";
+    var emailOk = true;
+    var emailError = "";
     try {
-      notifySms_(formatSms_(data));
-    } catch (smsErr) {
-      smsOk = false;
-      smsError = String(smsErr && smsErr.message ? smsErr.message : smsErr);
+      notifyEmail_(formatEmail_(data));
+    } catch (emailErr) {
+      emailOk = false;
+      emailError = String(emailErr && emailErr.message ? emailErr.message : emailErr);
     }
-    return json_({ ok: true, sms: smsOk, smsError: smsError || undefined });
+    return json_({
+      ok: true,
+      email: emailOk,
+      emailError: emailError || undefined,
+    });
   } catch (err) {
     return json_({ ok: false, error: String(err && err.message ? err.message : err) });
   }
@@ -96,79 +96,52 @@ function appendOrder_(data) {
   ]);
 }
 
-/** Короткий текст под SMS (кириллица дорого по сегментам). */
-function formatSms_(data) {
+/** Полный текст заявки для письма. */
+function formatEmail_(data) {
   var services = Array.isArray(data.services)
     ? data.services.join(", ")
     : String(data.services || "");
-  var parts = [
-    "Заявка У Светланы",
-    (data.name || "—") + ", " + (data.phone || "—"),
-    services || "—",
+  var lines = [
+    "Новая заявка с сайта «У Светланы»",
+    "",
+    "Имя: " + (data.name || "—"),
+    "Телефон: " + (data.phone || "—"),
+    "Услуги: " + (services || "—"),
+    "Дата: " + (data.date || "—"),
+    "Время визита: " + (data.time || "—"),
+    "Гостей: " + (data.guests || "—"),
+    "Повод: " + (data.occasion || "—"),
+    "Адрес доставки: " + (data.deliveryAddress || "—"),
+    "Комментарий: " + (data.comment || "—"),
+    "",
+    "Время заявки: " + (data.timestamp || new Date().toISOString()),
   ];
-  if (data.date || data.time) {
-    parts.push([data.date, data.time].filter(Boolean).join(" "));
-  }
-  if (data.guests) parts.push("Гостей: " + data.guests);
-  if (data.occasion) parts.push(data.occasion);
-  if (data.deliveryAddress) parts.push("Адрес: " + data.deliveryAddress);
-  if (data.comment) parts.push(String(data.comment).slice(0, 80));
-  return parts.join("\n");
+  return lines.join("\n");
 }
 
-function notifySms_(text) {
+function notifyEmail_(text) {
   var props = PropertiesService.getScriptProperties();
-  var apiId = props.getProperty("SMSRU_API_ID");
-  var to = (props.getProperty("SMSRU_TO") || "79278270250").replace(/\D/g, "");
-  // Letter-sender только если явно задан непустой SMSRU_FROM (не рекомендуем для MegaFon).
-  var from = String(props.getProperty("SMSRU_FROM") || "").trim();
-  if (!apiId) {
-    throw new Error("Не задан SMSRU_API_ID в свойствах скрипта");
+  var to = String(props.getProperty("NOTIFY_EMAIL") || "").trim();
+  if (!to) {
+    to = String(Session.getActiveUser().getEmail() || "").trim();
   }
   if (!to) {
-    throw new Error("Не задан SMSRU_TO в свойствах скрипта");
+    throw new Error("Не задан NOTIFY_EMAIL и нет email активного пользователя");
   }
-
-  var payload = {
-    api_id: apiId,
+  MailApp.sendEmail({
     to: to,
-    msg: text,
-    json: "1",
-  };
-  if (from) payload.from = from;
-
-  var response = UrlFetchApp.fetch("https://sms.ru/sms/send", {
-    method: "post",
-    payload: payload,
-    muteHttpExceptions: true,
+    subject: "Заявка У Светланы",
+    body: text,
   });
-  var code = response.getResponseCode();
-  var body = response.getContentText();
-  if (code < 200 || code >= 300) {
-    throw new Error("SMS.ru HTTP " + code + ": " + body);
-  }
-  var parsed;
-  try {
-    parsed = JSON.parse(body);
-  } catch (ignore) {
-    throw new Error("SMS.ru: не JSON: " + body);
-  }
-  if (String(parsed.status) !== "OK" || Number(parsed.status_code) !== 100) {
-    throw new Error(
-      "SMS.ru status " + parsed.status_code + ": " + (parsed.status_text || body)
-    );
-  }
-  var smsMap = parsed.sms || {};
-  var phoneResult = smsMap[to];
-  if (phoneResult && String(phoneResult.status) === "ERROR") {
-    throw new Error(
-      "SMS.ru номер " + to + ": " + phoneResult.status_code + " " + (phoneResult.status_text || "")
-    );
-  }
 }
 
 function json_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(
     ContentService.MimeType.JSON
   );
+}
+
+/** Разовый запуск из редактора: выдать право MailApp.sendEmail. */
+function authorizeMail() {
+  MailApp.getRemainingDailyQuota();
 }

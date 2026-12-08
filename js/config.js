@@ -1,8 +1,8 @@
 /* Контакты и приём заявок кафе «У Светланы».
  *
  * Заявки: гость → POST на formEndpoint (Google Apps Script) →
- * строка в Google Таблице + SMS Денису через SMS.ru.
- * api_id SMS.ru НЕ кладём в git — только в свойствах Apps Script.
+ * строка в Google Таблице + письмо на NOTIFY_EMAIL через MailApp.
+ * Адрес получателя НЕ кладём в git — только в свойствах Apps Script.
  *
  * Таблица:
  * https://docs.google.com/spreadsheets/d/14-q2NHOW-QhiGzrJUBI0Y4VO1R1GZAwA/
@@ -10,18 +10,17 @@
  * Разовая настройка (Игорь / Денис):
  * 1. Открыть таблицу → Расширения → Apps Script →
  *    вставить код из scripts/order-backend.gs → сохранить.
- * 2. Зарегистрироваться на https://sms.ru → пополнить баланс →
- *    Настройки → API → скопировать api_id.
- * 3. В Apps Script: шестерёнка → Свойства скрипта →
- *    SMSRU_API_ID = … (api_id)
- *    SMSRU_TO = 79278270250  (телефон Дениса)
- *    SMSRU_FROM — НЕ задавать (letter-sender; для MegaFon нужна платная
- *    связь с оператором). Без FROM — системный/числовой отправитель.
- *    Если SMS ошибка 204 — в sms.ru сменить отправителя по умолчанию
- *    с буквенного имени на системный.
- * 4. Deploy → New deployment → Web app → Execute as: Me,
+ * 2. В Apps Script: шестерёнка → Свойства скрипта →
+ *    NOTIFY_EMAIL = адрес получателя (сейчас Игорь; позже — Денис).
+ *    Если свойство не задано — письмо уйдёт на email аккаунта
+ *    Execute as (Session.getActiveUser().getEmail()).
+ * 3. Deploy → New deployment / Manage deployments →
+ *    New version → Web app → Execute as: Me,
  *    Who has access: Anyone → Deploy → скопировать URL.
- * 5. Вставить URL ниже в formEndpoint и задеплоить сайт на GitHub Pages.
+ * 4. Вставить URL ниже в formEndpoint и задеплоить сайт на GitHub Pages.
+ *
+ * SMS.ru пока отключён (ошибки 221/204). Когда понадобится снова —
+ * можно вернуть notifySms_ отдельно; для успеха заявки SMS не нужен.
  */
 window.SITE = {
   phoneDisplay: "+7 (927) 827-02-50",
